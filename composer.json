@@ -1,6 +1,6 @@
 {
     "name": "blokbay/module-payment",
-    "description": "Blokbay crypto payments for Magento Open Source and Adobe Commerce: USDT, USDC, ETH, BTC and SOL paid straight to the merchant's wallet, 1% per payment.",
+    "description": "Blokbay Crypto Payment Gateway for Magento 2 and Adobe Commerce: accept USDT, USDC, Bitcoin, ETH and SOL. Non-custodial: funds go straight to your wallet. 1% fee.",
     "type": "magento2-module",
     "license": "MIT",
     "keywords": [
@@ -10,7 +10,9 @@
         "magento2-module",
         "payment",
         "payment gateway",
+        "crypto payment gateway",
         "crypto payments",
+        "accept crypto payments",
         "cryptocurrency",
         "bitcoin",
         "usdt",
@@ -18,6 +20,7 @@
         "usdc",
         "stablecoin",
         "ethereum",
+        "solana",
         "non-custodial"
     ],
     "homepage": "https://blokbay.com/crypto-payment-gateway",
