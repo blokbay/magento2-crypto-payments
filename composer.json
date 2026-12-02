@@ -1,6 +1,6 @@
 {
     "name": "blokbay/module-payment",
-    "description": "Decentralized crypto payment gateway for Magento 2 and Adobe Commerce: accept USDT, USDC, ETH, BTC and SOL straight to your own wallet.",
+    "description": "Decentralized Crypto Payment Gateway. Decentralized crypto payment gateway for Magento 2 and Adobe Commerce: accept USDT, USDC, ETH, BTC and SOL straight to your own wallet.",
     "type": "magento2-module",
     "license": "MIT",
     "keywords": [
