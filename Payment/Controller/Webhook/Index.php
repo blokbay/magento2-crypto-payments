@@ -8,6 +8,7 @@ namespace Blokbay\Payment\Controller\Webhook;
 
 use Blokbay\Payment\Model\Api;
 use Blokbay\Payment\Model\Applier;
+use Magento\Framework\FlagManager;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\Http;
@@ -49,14 +50,21 @@ class Index implements HttpPostActionInterface, CsrfAwareActionInterface
     private $json;
 
     /**
+     * @var FlagManager
+     */
+    private $flags;
+
+    /**
      * @param Http $request
      * @param RawFactory $raw
      * @param Api $api
      * @param Applier $applier
      * @param Json $json
+     * @param FlagManager $flags
      */
-    public function __construct(Http $request, RawFactory $raw, Api $api, Applier $applier, Json $json)
+    public function __construct(Http $request, RawFactory $raw, Api $api, Applier $applier, Json $json, FlagManager $flags)
     {
+        $this->flags = $flags;
         $this->request = $request;
         $this->raw = $raw;
         $this->api = $api;
@@ -103,6 +111,8 @@ class Index implements HttpPostActionInterface, CsrfAwareActionInterface
         if ($publicKey !== '' && ($event['account'] ?? '') !== $publicKey) {
             return $res->setHttpResponseCode(400)->setContents('other account');
         }
+        // Last signed event, shown in the status panel of the admin (one-click connection).
+        $this->flags->saveFlag('blokbay_connect_webhook_seen', time());
         if ($event['type'] === 'ping') {
             return $res->setContents('pong');
         }

@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace Blokbay\Payment\Model;
 
 use Magento\Checkout\Model\ConfigProviderInterface;
+use Magento\Framework\FlagManager;
 use Magento\Framework\UrlInterface;
 
 /**
@@ -20,11 +21,18 @@ class ConfigProvider implements ConfigProviderInterface
     private $url;
 
     /**
-     * @param UrlInterface $url
+     * @var FlagManager
      */
-    public function __construct(UrlInterface $url)
+    private $flags;
+
+    /**
+     * @param UrlInterface $url
+     * @param FlagManager $flags
+     */
+    public function __construct(UrlInterface $url, FlagManager $flags)
     {
         $this->url = $url;
+        $this->flags = $flags;
     }
 
     /**
@@ -32,6 +40,12 @@ class ConfigProvider implements ConfigProviderInterface
      */
     public function getConfig()
     {
-        return ['payment' => ['blokbay' => ['redirectUrl' => $this->url->getUrl('blokbay/payment/redirect')]]];
+        $coins = $this->flags->getFlagData('blokbay_connect_coins');
+        $text = (string) __('Pay in crypto: USDT, USDC, ETH, BTC or SOL, from your wallet or an exchange. You will be redirected to the payment page.');
+        return ['payment' => ['blokbay' => [
+            'redirectUrl' => $this->url->getUrl('blokbay/payment/redirect'),
+            // Only the coins the Blokbay account can receive (saved by the status panel of the admin).
+            'instructions' => ConnectCore::onlyMyCoins($text, is_array($coins) ? $coins : []),
+        ]]];
     }
 }
