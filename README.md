@@ -1,5 +1,7 @@
 # Magento 2 / Adobe Commerce Crypto Payment Gateway: Bitcoin, USDT, USDC, ETH (Blokbay)
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 Accept crypto payments in Magento 2 / Adobe Commerce: Bitcoin (BTC), Tether (USDT), USD Coin (USDC) and Ether (ETH) on Ethereum, BNB Smart Chain (BSC), Polygon, Base and Arbitrum. Non-custodial: every payment goes straight to your own wallet. 1% per payment, no monthly fee. Download the latest release: [Releases](../../releases/latest).
 
 Non-custodial crypto payment module for Magento 2 / Adobe Commerce: USDT, USDC, ETH, BTC and SOL straight to your wallet, paid from a wallet or an exchange.
