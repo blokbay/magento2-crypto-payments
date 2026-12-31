@@ -14,6 +14,9 @@ Non-custodial crypto payment module for Magento 2 / Adobe Commerce: USDT, USDC, 
 ## Install
 Download the ready zip from https://blokbay.com/downloads/blokbay-magento2.zip or build from this repository, then follow the steps on https://blokbay.com/crypto-payment-gateway.
 
+## Optional chat button (since 1.4.0)
+Off by default. In **Stores > Configuration > Sales > Payment Methods > Crypto (Blokbay)**, group **Blokbay Chat**, write your @nickname and turn the button on: your store shows a plain link that opens an end-to-end encrypted chat with you on [Blokbay Chat](https://chat.blokbay.com/). You and your customers sign in with a crypto wallet such as MetaMask: no password, no email, no phone number. No script and no request from your site; never on the cart and checkout pages.
+
 ## Test mode
 
 In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.

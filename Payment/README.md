@@ -24,7 +24,11 @@ Stores > Configuration > Sales > Payment Methods > **Crypto (Blokbay)** > **Conn
 ## How it works
 The order is placed as *Pending payment*; the customer is redirected (`blokbay/payment/redirect`) to the Blokbay payment page and returns to the success page. The signed webhook `payment.paid` (HMAC SHA-256, constant time, 5 minute tolerance, public key, payment id and amount checked) creates an offline invoice and moves the order to *Processing*; `payment.expired` cancels a pending order. If the webhook is late, the success page asks the API.
 
+## Optional chat button (since 1.4.0)
+Off by default. In Stores > Configuration > Sales > Payment Methods > **Crypto (Blokbay)**, group **Blokbay Chat**, write your @nickname and turn the button on: your store shows a plain link that opens an end-to-end encrypted chat with you on [Blokbay Chat](https://chat.blokbay.com/). You and your customers sign in with a crypto wallet such as MetaMask: no password, no email, no phone number. No script and no request from your site; never on the cart and checkout pages.
+
 ## Changelog
+- 1.4.0: optional chat button (Blokbay Chat), off by default. Payments are unchanged.
 - 1.3.0: "Connect with Blokbay" in one click (sign in, confirm the wallet, keys and webhook set up for you, method enabled), wallet-only start with an email, status panel (keys, wallet, payment notifications, last payment), only the coins the account can receive at checkout, help for who has no wallet. Saved keys keep working.
 - 1.2.0: updated texts (USDT, USDC, ETH, BTC and SOL; payment from a wallet or an exchange). No change to how the module works.
 - 1.1.0: store currencies USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD and AED.

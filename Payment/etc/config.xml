@@ -21,5 +21,12 @@
                 <group>offline</group>
             </blokbay>
         </payment>
+        <blokbay_chat>
+            <button>
+                <enabled>0</enabled>
+                <position>right</position>
+                <color>dark</color>
+            </button>
+        </blokbay_chat>
     </default>
 </config>

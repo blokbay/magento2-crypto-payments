@@ -41,6 +41,48 @@
                     <label>API address</label>
                     <comment>Leave as it is.</comment>
                 </field>
+                <group id="chat" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Blokbay Chat</label>
+                    <field id="chat_intro" type="label" sortOrder="0" showInDefault="1" showInWebsite="1">
+                        <frontend_model>Blokbay\Payment\Block\Adminhtml\System\Config\ChatField</frontend_model>
+                    </field>
+                    <field id="chat_enabled" translate="label comment" type="select" sortOrder="1" showInDefault="1"
+                           showInWebsite="1">
+                        <label>Show the chat button on my site</label>
+                        <comment>The button never appears on the cart and checkout pages.</comment>
+                        <config_path>blokbay_chat/button/enabled</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="chat_nickname" translate="label comment" type="text" sortOrder="2" showInDefault="1"
+                           showInWebsite="1">
+                        <label>Your nickname</label>
+                        <comment>Your @nickname on Blokbay Chat, or your personal link. Leave it empty to take the button off the site.</comment>
+                        <config_path>blokbay_chat/button/nickname</config_path>
+                        <backend_model>Blokbay\Payment\Model\Config\ChatValue</backend_model>
+                    </field>
+                    <field id="chat_label" translate="label comment" type="text" sortOrder="3" showInDefault="1"
+                           showInWebsite="1">
+                        <label>Button text</label>
+                        <comment>A line under it tells customers that they sign in with a crypto wallet, so nobody is surprised.</comment>
+                        <config_path>blokbay_chat/button/label</config_path>
+                        <backend_model>Blokbay\Payment\Model\Config\ChatValue</backend_model>
+                    </field>
+                    <field id="chat_position" translate="label" type="select" sortOrder="4" showInDefault="1"
+                           showInWebsite="1">
+                        <label>Position</label>
+                        <config_path>blokbay_chat/button/position</config_path>
+                        <source_model>Blokbay\Payment\Model\Config\ChatPosition</source_model>
+                    </field>
+                    <field id="chat_color" translate="label" type="select" sortOrder="5" showInDefault="1"
+                           showInWebsite="1">
+                        <label>Color</label>
+                        <config_path>blokbay_chat/button/color</config_path>
+                        <source_model>Blokbay\Payment\Model\Config\ChatColor</source_model>
+                    </field>
+                    <field id="chat_outro" type="label" sortOrder="9" showInDefault="1" showInWebsite="1">
+                        <frontend_model>Blokbay\Payment\Block\Adminhtml\System\Config\ChatField</frontend_model>
+                    </field>
+                </group>
             </group>
         </section>
     </system>
